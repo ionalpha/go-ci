@@ -42,20 +42,20 @@ jobs:
     steps:
       # Full history: the changelog spans this component's own previous release, which
       # means every tag and every commit between them has to be present.
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       # relkit is built from source at a pinned ref rather than installed from a proxy,
       # so the release tool that runs is exactly the one in the ref this workflow came
       # from. There is no floating version that could change what a tag publishes.
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ionalpha/go-ci
           ref: ${{ inputs.ci-ref }}
           path: .go-ci
 
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: ${{ inputs.go-version }}
           check-latest: true
